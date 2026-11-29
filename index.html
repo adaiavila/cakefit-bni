@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Facturas Cake Fit</title>
+<meta name="description" content="Facturas de Cake Fit del capítulo BNI Lovebrand para registrar los negocios concretados.">
+<meta name="theme-color" content="#4E7D32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cake Fit BNI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F4F7F1; --surface:#FFFFFF; --ink:#1E2A22; --muted:#5D6B61; --line:#DCE4D6;
+  --accent:#4E7D32; --accent-ink:#FFFFFF; --berry:#A43E66; --soft:#E7F0DF;
+  --ok:#2F7D4F; --warn:#A86A12; --bad:#B23A3A;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141A16; --surface:#1C241F; --ink:#E6EEE4; --muted:#9BAA9F; --line:#2E3A32;
+  --accent:#8CC26A; --accent-ink:#10200A; --berry:#E07FA4; --soft:#24321F;
+  --ok:#6FCB93; --warn:#E5AE55; --bad:#EE8080; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+header .t{display:flex;flex-direction:column;gap:2px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);font-weight:600}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,6vw,36px);line-height:1.05;margin:0}
+h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0}
+.who{font-size:13px;color:var(--muted);text-align:right}
+.sub{color:var(--muted);margin:0;max-width:60ch}
+nav{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;width:fit-content;max-width:100%;overflow-x:auto}
+nav button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:600;color:var(--ink);white-space:nowrap}
+nav button[aria-current="page"]{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;background:var(--bg)}
+.drop:hover{border-color:var(--accent)}
+.drop strong{font-family:var(--display);font-size:18px}
+.drop small{color:var(--muted)}
+.preview{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.preview img{width:110px;max-width:100%;border-radius:8px;border:1px solid var(--line);object-fit:cover;aspect-ratio:3/4;background:#fff}
+.status{font-size:14px;color:var(--muted);flex:1;min-width:0}
+.status.err{color:var(--bad)} .status.ok{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .full{grid-column:1/-1}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.money{font-variant-numeric:tabular-nums;text-align:right}
+.hint{font-size:12px;font-weight:400;color:var(--muted)}
+.hint.warn{color:var(--warn)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:600;border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.ghost{background:transparent}
+button.small{padding:6px 10px;font-size:13px;border-radius:8px}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.kpi span{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.kpi b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters label{flex:1;min-width:140px}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:600;background:var(--bg)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
+.pill.pend{color:var(--warn)} .pill.reg{color:var(--ok)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14px}
+.note b{font-family:var(--display)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:20;max-width:calc(100% - 32px)}
+.center{min-height:60vh;display:flex;align-items:center;justify-content:center}
+.card{max-width:420px;width:100%}
+.install{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="t">
+      <div class="eyebrow">BNI Lovebrand · Gracias por negocio concretado</div>
+      <h1>Facturas Cake Fit</h1>
+    </div>
+    <div class="who" id="who"></div>
+  </header>
+
+  <!-- Cargando -->
+  <section id="v-loading" class="center"><p class="sub" id="loading-msg">Cargando…</p></section>
+
+  <!-- Configuración inicial (solo la primera vez) -->
+  <section id="v-setup" class="center" hidden>
+    <form class="panel card" id="setup-form">
+      <h2>Configurar la app</h2>
+      <p class="sub">Esto se hace una sola vez. Quedarás como administradora.</p>
+      <label>Tu nombre<input id="s-nombre" required autocomplete="name"></label>
+      <label>PIN para los miembros<input id="s-pin-m" required minlength="4" autocomplete="off"><span class="hint">Mínimo 4 caracteres. Es el que compartes con el capítulo.</span></label>
+      <label>PIN de administración<input id="s-pin-a" required minlength="6" autocomplete="off"><span class="hint">Mínimo 6 caracteres. Solo para ti y el dueño de Cake Fit.</span></label>
+      <button class="primary" type="submit">Guardar configuración</button>
+      <p class="status" id="setup-status"></p>
+    </form>
+  </section>
+
+  <!-- Unirse con PIN -->
+  <section id="v-join" class="center" hidden>
+    <form class="panel card" id="join-form">
+      <h2>Entrar</h2>
+      <p class="sub">Escribe tu nombre como aparece en BNI y el PIN del capítulo.</p>
+      <label>Nombre y apellido<input id="j-nombre" required autocomplete="name"></label>
+      <label>PIN del capítulo<input id="j-pin" required type="password" autocomplete="off" inputmode="text"></label>
+      <button class="primary" type="submit" id="join-btn">Entrar</button>
+      <p class="status" id="join-status"></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div id="v-app" hidden style="display:flex;flex-direction:column;gap:18px">
+    <nav aria-label="Secciones">
+      <button type="button" data-tab="subir" aria-current="page">Subir factura</button>
+      <button type="button" data-tab="reporte">Reporte</button>
+      <button type="button" data-tab="ajustes" id="tab-ajustes" hidden>Ajustes</button>
+    </nav>
+
+    <div class="note install" id="install-box" hidden>
+      <span>Instala la app en tu celular para abrirla con un toque.</span>
+      <button class="small primary" id="install-btn" type="button">Instalar</button>
+    </div>
+    <div class="note" id="ios-box" hidden>Para instalarla en iPhone: toca <b>Compartir</b> y luego <b>"Agregar a pantalla de inicio"</b>.</div>
+
+    <!-- SUBIR -->
+    <section id="t-subir" class="panel">
+      <h2>Nueva factura</h2>
+      <label class="drop" for="file">
+        <strong>Toma o elige la foto o el PDF</strong>
+        <small>Foto (JPG, PNG, WebP) o PDF de la factura de Cake Fit.</small>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" hidden>
+      </label>
+      <div class="preview" id="preview" hidden>
+        <img id="thumb" alt="Factura">
+        <p class="status" id="status"></p>
+      </div>
+      <form id="form" class="grid" novalidate>
+        <label class="full">Miembro de BNI que consumió
+          <input id="f-miembro" list="dl-miembros" required autocomplete="off">
+          <datalist id="dl-miembros"></datalist>
+        </label>
+        <label>Fecha de la factura<input id="f-fecha" type="date" required></label>
+        <label>N.º de factura<input id="f-numero" placeholder="Ej. 000123"><span class="hint" id="dup-hint"></span></label>
+        <label>Subtotal (USD)<input id="f-subtotal" class="money" inputmode="decimal" placeholder="0.00"></label>
+        <label>ITBMS (USD)<input id="f-itbms" class="money" inputmode="decimal" placeholder="0.00">
+          <span class="hint">ITBMS en Panamá: 7 % <button type="button" class="small ghost" id="calc7">Calcular 7 %</button></span></label>
+        <label class="full">Total (USD)<input id="f-total" class="money" inputmode="decimal" required placeholder="0.00"><span class="hint" id="sum-hint"></span></label>
+        <label class="full">Notas (opcional)<input id="f-notas" maxlength="300" placeholder="Ej. torta por encargo"></label>
+        <div class="full row">
+          <button type="submit" class="primary" id="save">Guardar factura</button>
+          <button type="button" class="ghost" id="btn-limpiar">Limpiar</button>
+          <span class="status" id="save-status"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- REPORTE -->
+    <section id="t-reporte" hidden style="display:flex;flex-direction:column;gap:16px">
+      <div class="filters">
+        <label>Mes<select id="r-mes"><option value="">Todos</option></select></label>
+        <label>Estado en BNI Connect<select id="r-estado"><option value="">Todos</option><option value="pendiente">Pendientes</option><option value="registrado">Registrados</option></select></label>
+        <label>Miembro<select id="r-miembro"><option value="">Todos</option></select></label>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span>Facturas</span><b id="k-n">0</b></div>
+        <div class="kpi"><span>Subtotal</span><b id="k-sub">$0.00</b></div>
+        <div class="kpi"><span>ITBMS</span><b id="k-itbms">$0.00</b></div>
+        <div class="kpi"><span>Total</span><b id="k-total">$0.00</b></div>
+      </div>
+      <div class="row"><button class="small" id="export" type="button">Descargar CSV</button><button class="small ghost" id="refresh" type="button">Actualizar</button><span class="hint" id="r-note"></span></div>
+      <h2>Detalle</h2>
+      <div class="tablebox"><table>
+        <thead><tr><th>Fecha</th><th>Miembro</th><th>N.º</th><th class="num">Subtotal</th><th class="num">ITBMS</th><th class="num">Total</th><th>BNI Connect</th><th>Acciones</th></tr></thead>
+        <tbody id="rows"></tbody><tfoot id="foot"></tfoot>
+      </table></div>
+      <h2>Por miembro</h2>
+      <div class="tablebox"><table style="min-width:420px">
+        <thead><tr><th>Miembro</th><th class="num">Facturas</th><th class="num">ITBMS</th><th class="num">Total</th><th class="num">Pendiente</th></tr></thead>
+        <tbody id="by-member"></tbody>
+      </table></div>
+      <div class="note"><b>Para el dueño de Cake Fit:</b> en BNI Connect el "Gracias por negocio concretado" se registra a nombre del miembro que compró. Usa "Copiar para BNI" en cada fila y marca la fila como registrada al terminar.</div>
+    </section>
+
+    <!-- AJUSTES (admin) -->
+    <section id="t-ajustes" hidden style="display:flex;flex-direction:column;gap:16px">
+      <form class="panel" id="pins-form">
+        <h2>Cambiar PINs</h2>
+        <p class="sub">Deja vacío el que no quieras cambiar. Quien ya entró no tiene que volver a escribirlo.</p>
+        <div class="grid">
+          <label>Nuevo PIN de miembros<input id="p-m" minlength="4" autocomplete="off"></label>
+          <label>Nuevo PIN de admin<input id="p-a" minlength="6" autocomplete="off"></label>
+        </div>
+        <div class="row"><button class="primary" type="submit">Guardar PINs</button><span class="status" id="pins-status"></span></div>
+      </form>
+      <div class="panel">
+        <h2>Personas con acceso</h2>
+        <div class="tablebox"><table style="min-width:420px">
+          <thead><tr><th>Nombre</th><th>Rol</th><th>Desde</th><th>Acciones</th></tr></thead>
+          <tbody id="people"></tbody>
+        </table></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
